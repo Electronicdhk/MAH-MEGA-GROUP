@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111f" />
+    <title>কথা — বাংলা ভয়েস এজেন্ট</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d2137'/%3E%3Cg fill='%2370dbff'%3E%3Crect x='17' y='25' width='6' height='14' rx='3'/%3E%3Crect x='29' y='16' width='6' height='32' rx='3'/%3E%3Crect x='41' y='21' width='6' height='22' rx='3'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="কথা হোম">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>কথা</span>
+        </a>
+        <button class="icon-button" id="clearButton" type="button" aria-label="আলাপ পরিষ্কার করুন" title="আলাপ পরিষ্কার করুন">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite" aria-label="আলাপ">
+        <div class="welcome" id="welcome">
+          <div class="agent-avatar" aria-hidden="true">
+            <span class="avatar-ring"></span>
+            <span class="avatar-core">
+              <span class="eye"></span>
+              <span class="eye"></span>
+            </span>
+          </div>
+          <p class="eyebrow">আপনার ভয়েস সহচর</p>
+          <h1>কী জানতে চান?</h1>
+          <p class="hint">মাইক্রোফোনে ট্যাপ করে কথা বলুন</p>
+        </div>
+      </section>
+
+      <footer class="control-dock">
+        <div class="status" id="status" role="status">শুনতে প্রস্তুত</div>
+        <button class="mic-button" id="micButton" type="button" aria-label="কথা বলা শুরু করুন">
+          <span class="mic-pulse"></span>
+          <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 1 0-8 0v4a4 4 0 0 0 4 4Z" />
+            <path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6" />
+          </svg>
+          <span class="stop-icon" aria-hidden="true"></span>
+        </button>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
