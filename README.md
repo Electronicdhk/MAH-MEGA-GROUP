@@ -2,6 +2,10 @@
 
 একটি dependency-free বাংলা ভয়েস এজেন্ট। Chrome বা Edge ব্রাউজারে চালাতে হলে HTTPS অথবা localhost প্রয়োজন।
 
+## অনলাইন ডেমো
+
+GitHub Pages deployment চালু হলে <https://electronicdhk.github.io/MAH-MEGA-GROUP/> থেকে অ্যাপটি ব্যবহার করা যাবে।
+
 ## চালু করুন
 
 ```bash

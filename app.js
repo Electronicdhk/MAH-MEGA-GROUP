@@ -86,14 +86,20 @@ function speak(text) {
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "bn-BD";
-  utterance.rate = 0.92;
-  utterance.pitch = 1;
+  utterance.rate = 0.88;
 
   const voices = window.speechSynthesis.getVoices();
-  utterance.voice =
-    voices.find((voice) => voice.lang?.toLowerCase().startsWith("bn")) ||
-    voices.find((voice) => voice.lang?.toLowerCase().startsWith("hi")) ||
+  const feminineVoice = /\b(female|woman|girl|swara|heera|priya|kalpana|tanishaa|kavya|samantha|karen|victoria|moira|tessa|fiona|ava|zira|susan|jenny|aria|michelle)\b/i;
+  const bengaliVoices = voices.filter((voice) => voice.lang?.toLowerCase().startsWith("bn"));
+  const hindiVoices = voices.filter((voice) => voice.lang?.toLowerCase().startsWith("hi"));
+  const selectedVoice =
+    bengaliVoices.find((voice) => feminineVoice.test(voice.name)) ||
+    hindiVoices.find((voice) => feminineVoice.test(voice.name)) ||
+    bengaliVoices[0] ||
+    hindiVoices[0] ||
     null;
+  utterance.voice = selectedVoice;
+  utterance.pitch = selectedVoice && feminineVoice.test(selectedVoice.name) ? 1.12 : 1.35;
 
   utterance.onstart = () => {
     statusText.textContent = "বলছি...";
